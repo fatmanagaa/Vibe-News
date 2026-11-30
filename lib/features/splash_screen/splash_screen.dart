@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:news_app/core/utils/app_routes.dart';
 import 'package:provider/provider.dart';
 
-import '../../core/utils/app_assets.dart';
 import '../../core/utils/extensions/context_extensions.dart';
 import '../../providers/app_theme_provider.dart';
 
@@ -37,9 +36,7 @@ class _SplashScreenState extends State<SplashScreen> {
           body: Center(
             child: Column(
               mainAxisSize: MainAxisSize.min,
-              children: [
-                Center(child: Image.asset(splashImage)),
-              ],
+              children: [Center(child: Image.asset(splashImage))],
             ),
           ),
         );

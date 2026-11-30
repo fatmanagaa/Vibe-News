@@ -6,8 +6,11 @@ class MainErrorWidget extends StatelessWidget {
   final String errorMsg;
   final VoidCallback onRetry;
 
-
-   MainErrorWidget({super.key, required this.errorMsg, required this.onRetry});
+  const MainErrorWidget({
+    super.key,
+    required this.errorMsg,
+    required this.onRetry,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -22,12 +25,9 @@ class MainErrorWidget extends StatelessWidget {
         const SizedBox(height: 10),
         ElevatedButton(
           onPressed: () {
-          onRetry;
+            onRetry;
           },
-          child: Text(
-            'Try Again',
-            style: AppStyles.bold16White,
-          ),
+          child: Text('Try Again', style: AppStyles.bold16White),
         ),
       ],
     );

@@ -20,6 +20,8 @@ import '../data/repository/news/data_source/remote/news_remote_data_source.dart'
 import '../data/repository/news/repository/implementation/news_repository_impl.dart'
     as _i1020;
 import '../data/repository/news/repository/news_repository.dart' as _i912;
+import '../data/repository/sources/data_sources/local/implementation/source_local_data_source_implementation.dart'
+    as _i651;
 import '../data/repository/sources/data_sources/local/source_local_data_source.dart'
     as _i316;
 import '../data/repository/sources/data_sources/remote/implementation/source_remote_data_source_impl.dart'
@@ -48,6 +50,9 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i1020.NewsRepositoryImpl(
         newsRemoteDataSource: gh<_i319.NewsRemoteDataSource>(),
       ),
+    );
+    gh.factory<_i316.SourceLocalDataSource>(
+      () => _i651.SourceLocalDataSourceImplementation(),
     );
     gh.factory<_i567.SourceRemoteDataSource>(
       () => _i882.SourceRemoteDataSourceImpl(apiManager: gh<_i339.ApiManger>()),

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:news_app/core/utils/app_colors.dart';
 import 'package:news_app/core/utils/app_styles.dart';
 
 class DrawerItem extends StatelessWidget {
@@ -17,7 +16,9 @@ class DrawerItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
-    final iconSize = width * 0.08; // Responsive size (approximately 30px on standard devices)
+    final iconSize =
+        width *
+        0.08; // Responsive size (approximately 30px on standard devices)
 
     final textStyle = isDarkMode
         ? AppStyles.medium20White
@@ -36,10 +37,7 @@ class DrawerItem extends StatelessWidget {
             height: iconSize,
             child: Image.asset(iconName),
           ),
-          Text(
-            text,
-            style: textStyle,
-          ),
+          Text(text, style: textStyle),
         ],
       ),
     );

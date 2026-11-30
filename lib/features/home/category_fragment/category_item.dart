@@ -4,7 +4,6 @@ import 'package:news_app/core/utils/app_styles.dart';
 import 'package:news_app/model/category.dart';
 import 'package:provider/provider.dart';
 
-import '../../../core/utils/extensions/context_extensions.dart';
 import '../../../providers/app_theme_provider.dart';
 
 class CategoryItem extends StatelessWidget {
