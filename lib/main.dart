@@ -53,6 +53,7 @@ class MyApp extends StatelessWidget {
           AppRoutes.splashScreen: (context) => SplashScreen(),
           AppRoutes.homeScreen: (context) => HomeScreen(),
         },
+        onGenerateRoute: AppRoutes.onGenerateRoute,
         theme: AppTheme.lightTheme,
         darkTheme: AppTheme.darkTheme,
         themeMode: appThemeProvider.appTheme,

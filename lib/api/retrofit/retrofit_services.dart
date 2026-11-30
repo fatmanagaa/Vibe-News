@@ -24,6 +24,15 @@ abstract class RetrofitServices {
       @Query('sources') String sourceId,
       @Query('apiKey') String apiKey,
       );
+
+  @GET(ApiEndpoints.topHeadlines)
+  Future<NewsResponse> searchTopHeadlines(
+    @Query('q') String query,
+    @Query('country') String country,
+    @Query('pageSize') int pageSize,
+    @Query('page') int page,
+    @Header('X-Api-Key') String apiKey,
+  );
 }
 
 @JsonSerializable()

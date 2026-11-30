@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:news_app/core/utils/app_colors.dart';
+import 'package:news_app/core/utils/app_routes.dart';
 import 'package:news_app/features/home/category_details/category_details_mvvm_bloc.dart';
 import 'package:news_app/model/category.dart';
 import 'package:provider/provider.dart';
@@ -29,6 +30,14 @@ class _HomeScreenState extends State<HomeScreen> {
           style: Theme.of(context).textTheme.headlineLarge,
         ),
         centerTitle: true,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.search),
+            onPressed: () {
+              Navigator.pushNamed(context, AppRoutes.searchScreen);
+            },
+          ),
+        ],
       ),
       drawer: Drawer(
         backgroundColor: appThemeProvider.isDarkMode()
