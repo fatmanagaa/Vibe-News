@@ -3,6 +3,7 @@ import 'package:news_app/api/api_manger.dart';
 
 import '../../../../../../model/news_response.dart';
 import '../news_remote_data_source.dart';
+
 @Injectable(as: NewsRemoteDataSource)
 class NewsRemoteDataSourceImpl implements NewsRemoteDataSource {
   final ApiManger apiManager;
@@ -11,7 +12,24 @@ class NewsRemoteDataSourceImpl implements NewsRemoteDataSource {
 
   @override
   Future<NewsResponse> getNewsBySourceId(String sourceId) {
-    var newsResponse = apiManager.getNewsBySourceId(sourceId);
-    return newsResponse;
+    return apiManager.getNewsBySourceId(sourceId);
+  }
+
+  @override
+  Future<NewsResponse> searchNews({
+    required String query,
+    int page = 1,
+    int pageSize = 20,
+  }) {
+    return apiManager.searchTopHeadlines(
+      query: query,
+      page: page,
+      pageSize: pageSize,
+    );
+  }
+
+  @override
+  void cancelSearch() {
+    apiManager.cancelSearch();
   }
 }

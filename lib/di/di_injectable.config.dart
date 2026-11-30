@@ -21,7 +21,7 @@ import '../data/repository/news/repository/implementation/news_repository_impl.d
     as _i1020;
 import '../data/repository/news/repository/news_repository.dart' as _i912;
 import '../data/repository/sources/data_sources/local/implementation/source_local_data_source_implementation.dart'
-    as _i651;
+    as _i1061;
 import '../data/repository/sources/data_sources/local/source_local_data_source.dart'
     as _i316;
 import '../data/repository/sources/data_sources/remote/implementation/source_remote_data_source_impl.dart'
@@ -43,6 +43,9 @@ extension GetItInjectableX on _i174.GetIt {
   }) {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     gh.singleton<_i339.ApiManger>(() => _i339.ApiManger());
+    gh.factory<_i316.SourceLocalDataSource>(
+      () => _i1061.SourceLocalDataSourceImplementation(),
+    );
     gh.factory<_i319.NewsRemoteDataSource>(
       () => _i738.NewsRemoteDataSourceImpl(apiManager: gh<_i339.ApiManger>()),
     );
@@ -50,9 +53,6 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i1020.NewsRepositoryImpl(
         newsRemoteDataSource: gh<_i319.NewsRemoteDataSource>(),
       ),
-    );
-    gh.factory<_i316.SourceLocalDataSource>(
-      () => _i651.SourceLocalDataSourceImplementation(),
     );
     gh.factory<_i567.SourceRemoteDataSource>(
       () => _i882.SourceRemoteDataSourceImpl(apiManager: gh<_i339.ApiManger>()),

@@ -5,14 +5,22 @@ import 'app_styles.dart';
 
 class AppTheme {
   static final ThemeData lightTheme = ThemeData(
+    brightness: Brightness.light,
     primaryColor: AppColors.whiteColor,
     splashColor: AppColors.blackColor,
     scaffoldBackgroundColor: AppColors.whiteColor,
+    colorScheme: const ColorScheme.light(
+      primary: AppColors.blackColor,
+      onPrimary: AppColors.whiteColor,
+      surface: AppColors.whiteColor,
+      onSurface: AppColors.blackColor,
+    ),
     appBarTheme: const AppBarTheme(
-      titleTextStyle: TextStyle(color: AppColors.blackColor),
+      titleTextStyle: TextStyle(color: AppColors.blackColor, fontSize: 20, fontWeight: FontWeight.w500),
       backgroundColor: AppColors.whiteColor,
       iconTheme: IconThemeData(color: AppColors.blackColor),
       centerTitle: true,
+      elevation: 0,
     ),
     textTheme: TextTheme(
       labelLarge: AppStyles.bold16Black,
@@ -25,14 +33,22 @@ class AppTheme {
   );
 
   static final ThemeData darkTheme = ThemeData(
+    brightness: Brightness.dark,
     primaryColor: AppColors.blackColor,
     splashColor: AppColors.whiteColor,
     scaffoldBackgroundColor: AppColors.blackColor,
+    colorScheme: const ColorScheme.dark(
+      primary: AppColors.whiteColor,
+      onPrimary: AppColors.blackColor,
+      surface: AppColors.blackColor,
+      onSurface: AppColors.whiteColor,
+    ),
     appBarTheme: const AppBarTheme(
-      titleTextStyle: TextStyle(color: AppColors.whiteColor),
+      titleTextStyle: TextStyle(color: AppColors.whiteColor, fontSize: 20, fontWeight: FontWeight.w500),
       centerTitle: true,
       backgroundColor: AppColors.blackColor,
       iconTheme: IconThemeData(color: AppColors.whiteColor),
+      elevation: 0,
     ),
     textTheme: TextTheme(
       labelLarge: AppStyles.bold16White,

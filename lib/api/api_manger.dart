@@ -9,6 +9,7 @@ import 'api_constants.dart';
 import 'api_endpoints.dart';
 @singleton
 class ApiManger {
+  http.Client? _searchClient;
   // https://newsapi.org/v2/top-headlines/sources?apiKey=766d06a223d24570be90b8045f095011
    Future<SourceResponse> getSources( String categoryId) async {
     Uri url = Uri.https(ApiConstants.baseUrl, ApiEndpoints.sourceApi, {
@@ -56,5 +57,53 @@ class ApiManger {
     } catch (e) {
       rethrow;
     }
+  }
+
+  /// Cancels any active search HTTP client and starts a fresh request.
+  Future<NewsResponse> searchTopHeadlines({
+    required String query,
+    int page = 1,
+    int pageSize = 20,
+  }) async {
+    // Cancel the previous in-flight search request
+    _searchClient?.close();
+    _searchClient = http.Client();
+
+    final queryParams = {
+      'country': 'us',
+      'q': query,
+      'pageSize': pageSize.toString(),
+      'page': page.toString(),
+    };
+
+    Uri url = Uri.https(ApiConstants.baseUrl, ApiEndpoints.topHeadlines, queryParams);
+
+    try {
+      final response = await _searchClient!.get(
+        url,
+        headers: {
+          'X-Api-Key': ApiConstants.apiKey,
+        },
+      );
+
+      final responseJson = jsonDecode(response.body);
+      final newsResponse = NewsResponse.fromJson(responseJson);
+
+      if (response.statusCode != 200 || newsResponse.status == 'error') {
+        throw Exception(newsResponse.message ?? 'Failed to fetch search results');
+      }
+
+      return newsResponse;
+    } on http.ClientException {
+      // Thrown when request was cancelled via _searchClient?.close()
+      rethrow;
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  void cancelSearch() {
+    _searchClient?.close();
+    _searchClient = null;
   }
 }
