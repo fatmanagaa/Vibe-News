@@ -5,7 +5,7 @@ import '../../providers/app_theme_provider.dart';
 
 class AppAssets {
   static String getLogoPhoto(BuildContext context) {
-    final themeProvider = Provider.of<AppThemeProvider>(context, listen: false);
+    final themeProvider = Provider.of<AppThemeProvider>(context);
     return themeProvider.isDarkMode()
         ? 'assets/images/logos/dark_logo.png'
         : 'assets/images/logos/Light Logo.png';

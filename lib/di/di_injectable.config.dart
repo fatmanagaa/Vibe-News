@@ -34,6 +34,7 @@ import '../data/repository/sources/repository/source_repository.dart' as _i522;
 import '../features/home/category_details/cubit/source_view_model.mvvm.bloc.dart'
     as _i26;
 import '../features/home/news/cubit/news_view_model_cubit.dart' as _i953;
+import '../features/search/cubit/search_cubit.dart' as _i652;
 
 extension GetItInjectableX on _i174.GetIt {
   // initializes the registration of main-scope dependencies inside of GetIt
@@ -60,6 +61,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i953.NewsViewModelCubit>(
       () =>
           _i953.NewsViewModelCubit(newsRepository: gh<_i912.NewsRepository>()),
+    );
+    gh.factory<_i652.SearchCubit>(
+      () => _i652.SearchCubit(newsRepository: gh<_i912.NewsRepository>()),
     );
     gh.factory<_i522.SourceRepository>(
       () => _i375.SourceRepositoryImpl(
